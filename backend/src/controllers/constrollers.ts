@@ -29,7 +29,7 @@ export class Controllers {
             return
         }
         res.cookie("token", resultService.token, {
-            maxAge: 360000,
+            maxAge: 900000,
             httpOnly: true,
             secure: false,
             sameSite: "strict"

@@ -58,13 +58,16 @@ export class ArduinoConexion extends Communication {
         const dateFormat = `${localTime.getHours()}:${localTime.getMinutes()}`; // Formatar a horá local
 
         const groupActivity = await this.DBGetValues(Tables.grupoDeHorarios, 'activity', 'on'); // Pegando o grupo ativo
-        const timeOfTheActivity = await this.DBGetValues(Tables.horarios, 'id_group', groupActivity[0].id); // Pegando os horários do grupo ativo
-        timeOfTheActivity.forEach((element) => {
-            const time = element.time;
-            if (!this.horarios.includes(time)) {
-                this.horarios.push(time);
-            }
-        })
+        if (groupActivity.length > 0) {
+            const timeOfTheActivity = await this.DBGetValues(Tables.horarios, 'id_group', groupActivity[0].id); // Pegando os horários do grupo ativo
+
+            timeOfTheActivity.forEach((element) => {
+                const time = element.time;
+                if (!this.horarios.includes(time)) {
+                    this.horarios.push(time);
+                }
+            })
+        }
 
         if (this.horarios.includes(dateFormat) && !this.ultimoSinal.includes(dateFormat)) {
             console.log("Enviando sinal");

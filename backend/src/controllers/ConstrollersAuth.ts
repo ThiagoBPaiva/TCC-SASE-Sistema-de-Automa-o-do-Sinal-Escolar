@@ -51,6 +51,12 @@ export class AuthConstrollers {
         )
     }
 
+    public getUpdateActivity(req: Request, res: Response): void {
+        res.sendFile(
+            path.join(__dirname, "../../../frontend/public/pages/activation.html")
+        )
+    }
+
     // GET METHODES ----------------------
 
     async getArduinoCommunication(req: Request, res: Response): Promise<void> {
@@ -159,9 +165,46 @@ export class AuthConstrollers {
     }
 
     async postUpdatGroupTimeeActivity(req: Request, res: Response): Promise<void> {
-        const { groupName, activity } = req.body;
+        const { id, activity } = req.body;
 
-        const resultService = await this.authUserService.activityGroupTime(groupName, activity);
+        const resultService = await this.authUserService.activityGroupTime(id, activity);
+        if (resultService.code !== 200) {
+            res.status(resultService.code).send(
+                resultService.error
+            )
+            return
+        }
+
+        res.status(resultService.code).send(
+            resultService.message
+        );
+    }
+
+    // DELET METHODES ----------------------
+
+    /**
+     * Vai deletar o grupo e todos os horários pertencentes a ele.
+     */
+    async deletGroup(req: Request, res: Response): Promise<void> {
+        const { id } = req.body;
+
+        const resultService = await this.authUserService.deletGroup(id);
+        if (resultService.code !== 200) {
+            res.status(resultService.code).send(
+                resultService.error
+            )
+            return
+        }
+
+        res.status(resultService.code).send(
+            resultService.message
+        );
+    }
+
+    async deletTime(req: Request, res: Response) {
+        const { id } = req.body;
+
+        const resultService = await this.authUserService.deletTime(id);
         if (resultService.code !== 200) {
             res.status(resultService.code).send(
                 resultService.error

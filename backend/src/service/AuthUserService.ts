@@ -28,7 +28,7 @@ const validationTime = z.object({
 })
 
 const validationActivity = z.object({
-    name: z.string().min(3),
+    id: z.string().min(26).max(26),
     activity: z.enum(['on', 'off'])
 })
 
@@ -106,11 +106,11 @@ export class AuthUserService extends Communication {
         }
     }
 
-    public async activityGroupTime(groupName: string, activity: string): Promise<returnFunction> {
+    // Ativar grupo
+    public async activityGroupTime(id: string, activity: string): Promise<returnFunction> {
         try {
-            const validation = validationActivity.safeParse({ name: groupName, activity: activity });
-            console.log(groupName, activity)
-            const groupExisting = await this.DBGetValues(Tables.grupoDeHorarios, 'groupName', groupName);
+            const validation = validationActivity.safeParse({ id: id, activity: activity });
+            const groupExisting = await this.DBGetValues(Tables.grupoDeHorarios, 'id', id);
 
             if (!validation.success) {
                 return { code: 400, error: "Requisição negada, preenche as informações de forma correta!" };
@@ -119,10 +119,12 @@ export class AuthUserService extends Communication {
             } if (activity === 'on') {
                 const vaidationGroupsStatus = await this.DBGetValues(Tables.grupoDeHorarios, 'activity', activity);
 
-                if (vaidationGroupsStatus.length > 0) return { code: 403, error: "Já tem um grupo de horários acionado" }
+                if (vaidationGroupsStatus.length > 0) {
+                    await this.DBActivityUpdate(vaidationGroupsStatus[0].id, "off");
+                }
             }
 
-            await this.DBActivityUpdate(groupName, activity);
+            await this.DBActivityUpdate(id, activity);
 
             return { code: 200, message: `Group ${activity}` };
         } catch (error) {
@@ -186,6 +188,42 @@ export class AuthUserService extends Communication {
             return { code: 200, group: getActivityInfo };
         } catch (error) {
             return { code: 500, error: "Erro ao encontrar o grupo de horário ativo" }
+        }
+    }
+
+    public async deletGroup(id: string): Promise<returnFunction> {
+        try {
+            const idValidation = validationId.safeParse({ id: id });
+
+            if (!idValidation.success) {
+                return { code: 400, error: "Requisição negada, preenche as informações de forma correta!" }
+            }
+            await this.DBDeleteGroup(id);
+
+            const allGroup = await this.DBGetAll(Tables.grupoDeHorarios)
+            const listGroups = await this.DBGetValues(Tables.grupoDeHorarios, 'id', allGroup[0].id);
+            if (listGroups.length == 1) {
+                await this.DBActivityUpdate(listGroups[0].id, 'on');
+            }
+
+            return { code: 200, message: "Grupo excluido com sucesso!" }
+        } catch (error) {
+            return { code: 500, error: `Erro ao deletar o grupo de horário: ${error}` };
+        }
+    }
+
+    public async deletTime(id: string): Promise<returnFunction> {
+        try {
+            const idValidation = validationId.safeParse({ id: id });
+
+            if (!idValidation.success) {
+                return { code: 400, error: "Requisição negada, preenche as informações de forma correta!" }
+            }
+            await this.DBDeleteTime(id);
+
+            return { code: 200, message: "Grupo excluido com sucesso!" }
+        } catch (error) {
+            return { code: 500, error: `Erro ao deletar o grupo de horário: ${error}` };
         }
     }
 }

@@ -104,10 +104,10 @@ export class Communication {
         }
     }
 
-    public async DBActivityUpdate(groupName: string, activity: string): Promise<ResultSetHeader> {
+    public async DBActivityUpdate(id: string, activity: string): Promise<ResultSetHeader> {
         try {
-            const codeDb: string = "UPDATE Grupo_de_Horarios SET activity = ? WHERE groupName = ?";
-            const values: Array<string> = [activity, groupName];
+            const codeDb: string = "UPDATE Grupo_de_Horarios SET activity = ? WHERE id = ?";
+            const values: Array<string> = [activity, id];
 
             const [rows] = await partDataBase.execute<ResultSetHeader>(codeDb, values);
 
@@ -117,11 +117,26 @@ export class Communication {
         }
     }
 
-    public async DBDeleteGroup(groupName: string): Promise<ResultSetHeader> {
+    public async DBDeleteGroup(id: string): Promise<ResultSetHeader> {
         try {
-            const codeDb: string = "DELETE FROM Grupo_de_Horarios  WHERE groupName = ?";
+            const codeDb1: string = "DELETE Horarios FROM Horarios  WHERE id_group = ?";
+            const codeDb2: string = "DELETE FROM Grupo_de_Horarios  WHERE id = ?";
 
-            const [rows] = await partDataBase.execute<ResultSetHeader>(codeDb, [groupName]);
+            await partDataBase.execute<ResultSetHeader>(codeDb1, [id])
+
+            const [rows] = await partDataBase.execute<ResultSetHeader>(codeDb2, [id]);
+
+            return rows;
+        } catch (error) {
+            throw new Error(`Erro ao deletar o grupo de horários. ${error}`);
+        }
+    }
+
+    public async DBDeleteTime(id: string): Promise<ResultSetHeader> {
+        try {
+            const codeDb: string = "DELETE Horarios FROM Horarios  WHERE id = ?";
+
+            const [rows] = await partDataBase.execute<ResultSetHeader>(codeDb, [id]);
 
             return rows;
         } catch (error) {
