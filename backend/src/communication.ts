@@ -53,7 +53,7 @@ export class ArduinoConexion extends Communication {
 
     // date vai receber como valor padrão o formato "XX:ZZ"
     async onArduino(): Promise<void> {
-
+        this.esvaziaLista();
         const localTime = new Date(); // Pegando o horário local
         const dateFormat = `${localTime.getHours()}:${localTime.getMinutes()}`; // Formatar a horá local
 
@@ -73,6 +73,15 @@ export class ArduinoConexion extends Communication {
             console.log("Enviando sinal");
             this.arduino.write("LIGADO\n");
             this.ultimoSinal.push(dateFormat);
+        }
+    }
+
+    esvaziaLista(): void {
+        const localTime = new Date()
+        const timeValidation = `${localTime.getHours()}:${localTime.getMinutes()}`
+
+        if (timeValidation == '00:00') {
+            this.ultimoSinal.length = 0;
         }
     }
 }
