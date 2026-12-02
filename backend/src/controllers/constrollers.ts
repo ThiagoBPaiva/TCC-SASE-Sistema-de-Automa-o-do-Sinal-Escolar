@@ -20,6 +20,12 @@ export class Controllers {
         );
     }
 
+    public sessionExpired(req: Request, res: Response): void {
+        res.sendFile(
+            path.join(__dirname, "../../../frontend/public/pages/session-expired.html")
+        )
+    }
+
     public async postLogin(req: Request, res: Response): Promise<void> {
         const { email, password } = req.body;
 
@@ -29,7 +35,7 @@ export class Controllers {
             return
         }
         res.cookie("token", resultService.token, {
-            maxAge: 900000,
+            maxAge: 900000, // 900000
             httpOnly: true,
             secure: false,
             sameSite: "strict"

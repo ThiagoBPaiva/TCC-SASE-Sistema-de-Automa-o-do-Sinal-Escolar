@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASE | Sessão Expirada</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f4f8;
+            padding: 24px;
+            color: #1e293b;
+        }
+
+        /* Fundo */
+
+        .background-decoration {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #d1fae5;
+            opacity: 0.45;
+        }
+
+        .circle-one {
+            width: 380px;
+            height: 380px;
+            top: -160px;
+            right: -100px;
+        }
+
+        .circle-two {
+            width: 300px;
+            height: 300px;
+            bottom: -130px;
+            left: -100px;
+            background: #ccfbf1;
+        }
+
+        /* Container principal */
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 42px 36px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+            text-align: center;
+            border: 1px solid #e5eaf0;
+            animation: appear 0.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #064e3b;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .brand-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .brand-text {
+            text-align: left;
+        }
+
+        .brand-text h2 {
+            font-size: 20px;
+            color: #064e3b;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Ícone de expiração */
+
+        .expiration-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #ecfdf5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .expiration-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: #059669;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #f59e0b;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-badge svg {
+            width: 13px;
+            height: 13px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        /* Conteúdo */
+
+        .status-label {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .container h1 {
+            font-size: 27px;
+            color: #0f172a;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* Aviso */
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 28px;
+        }
+
+        .notice-icon {
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        .notice-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .notice p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #64748b;
+        }
+
+        /* Botão */
+
+        .login-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px;
+            background: #059669;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .login-button:hover {
+            background: #047857;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.2);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Rodapé */
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .footer p {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .footer .version {
+            margin-top: 5px;
+            color: #cbd5e1;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 32px 24px;
+                border-radius: 16px;
+            }
+
+            .container h1 {
+                font-size: 23px;
+            }
+
+            .expiration-icon {
+                width: 85px;
+                height: 85px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-decoration">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+    </div>
+
+    <main class="container">
+
+        <!-- Identidade SASE -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>SASE</h2>
+                <p>Sistema de Automação<br>do Sinal Escolar</p>
+            </div>
+
+        </div>
+
+        <!-- Ícone -->
+
+        <div class="expiration-icon">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+
+            </svg>
+
+            <div class="icon-badge">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8v4"/>
+                    <path d="M12 16h.01"/>
+                </svg>
+
+            </div>
+
+        </div>
+
+        <!-- Mensagem -->
+
+        <span class="status-label">
+            Sessão encerrada
+        </span>
+
+        <h1>Sua sessão expirou</h1>
+
+        <p class="description">
+            Por motivos de segurança, sua sessão no SASE foi encerrada.
+            Para continuar utilizando o sistema, é necessário
+            autenticar-se novamente.
+        </p>
+
+        <!-- Aviso -->
+
+        <div class="notice">
+
+            <div class="notice-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 8v4"/>
+                    <path d="M12 16h.01"/>
+                </svg>
+
+            </div>
+
+            <p>
+                Seus dados e configurações permanecem armazenados.
+                Basta realizar um novo login para voltar a acessar
+                as funcionalidades do sistema.
+            </p>
+
+        </div>
+
+        <!-- Botão -->
+
+        <a href="/login" class="login-button">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+            </svg>
+
+            Fazer login novamente
+
+        </a>
+
+        <!-- Rodapé -->
+
+        <footer class="footer">
+
+            <p>
+                Sistema de Automação do Sinal Escolar
+            </p>
+
+            <p class="version">
+                SASE · v1.0.0
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

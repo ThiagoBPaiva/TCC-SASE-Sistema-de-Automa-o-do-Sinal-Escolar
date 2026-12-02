@@ -13,7 +13,6 @@ import { z } from 'zod'
 import { RowDataPacket } from 'mysql2';
 
 const validationSignUser = z.object({
-    user: z.string().min(2),
     password: z.string().min(6),
     email: z.email()
 })
@@ -61,23 +60,25 @@ export class AuthUserService extends Communication {
     }
 
 
-    public async createNewUserService(user: string, password: string, email: string): Promise<returnFunction> {
+    // Atualizar dados do usuário
+    public async UpdateUserService(OldPassword: string, NewPassword: string, email: string): Promise<returnFunction> {
         try {
-            const validation = validationSignUser.safeParse({ user: user, password: password, email: email });
-            const userExisting = await this.DBGetDateUser(email);
+            const validation = validationSignUser.safeParse({ password: NewPassword, email: email });
+            const getHashPassword = await this.DBGetAll(Tables.usuarios);
+            const passwordCompare = await decryptPassword(OldPassword, getHashPassword![0].password_hash);
 
             if (!validation.success) {
                 throw new Error('Erro! Dados invalidos, por favor digite os dados corretamente');
             }
-            if (userExisting.length > 0) {
-                return { code: 500, error: 'Usuario já cadastrado.' };
+            if (!passwordCompare) {
+                return { code: 500, error: 'Senha invalida.' };
             }
 
             // Criptografando a senha
-            const hashPassword = await encryptingPassword(password);
-            const newUser = new User(user, email, hashPassword);
+            const hashPassword = await encryptingPassword(NewPassword);
+            const newUser = new User(email, hashPassword);
 
-            this.DBInsertNewUser(newUser);
+            this.DBUpdateUser(newUser);
 
             return { code: 201, message: 'User Created.' };
         } catch (error) {

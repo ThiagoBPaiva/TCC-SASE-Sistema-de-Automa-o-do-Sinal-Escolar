@@ -57,6 +57,12 @@ export class AuthConstrollers {
         )
     }
 
+    public getUserUpdate(req: Request, res: Response): void {
+        res.sendFile(
+            path.join(__dirname, "../../../frontend/public/pages/users.html")
+        )
+    }
+
     // GET METHODES ----------------------
 
     async getArduinoCommunication(req: Request, res: Response): Promise<void> {
@@ -119,10 +125,10 @@ export class AuthConstrollers {
 
     // POST METHODES ----------------------
 
-    async postSignUp(req: Request, res: Response): Promise<void> {
-        const { user, email, password } = req.body;
+    async postUpdateUser(req: Request, res: Response): Promise<void> {
+        const { email, password, oldPassword } = req.body;
 
-        const resultService = await this.authUserService.createNewUserService(user, password, email);
+        const resultService = await this.authUserService.UpdateUserService(oldPassword, password, email);
         if (resultService.code !== 200) {
             res.status(resultService.code).send(
                 resultService.error

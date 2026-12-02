@@ -12,7 +12,7 @@ const feedback = document.querySelector("#form-feedback");
 const cancelButton = document.querySelector("#cancel-button");
 
 async function createTime(output) {
-     return await fetch(CREATE_TIME_URL, {
+     return await authenticatedFetch(CREATE_TIME_URL, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -22,9 +22,9 @@ async function createTime(output) {
 }
 
 async function loadGroups() {
-    const response = await fetch(STATUS_URL, {
+    const response = await authenticatedFetch(STATUS_URL, {
         method: "GET",
-        credentials: "include"
+        // credentials: "include"
     });
 
     if (!response.ok) {

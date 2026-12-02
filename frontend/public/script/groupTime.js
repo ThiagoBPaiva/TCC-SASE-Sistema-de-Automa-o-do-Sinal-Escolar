@@ -14,9 +14,9 @@ async function renderGroup() {
 
         feedback.hidden = true;
 
-        const response = await fetch(STATUS_URL, {
+        const response = await authenticatedFetch(STATUS_URL, {
             method: "GET",
-            credentials: "include"
+            // credentials: "include"
         });
 
         if (!response.ok) {

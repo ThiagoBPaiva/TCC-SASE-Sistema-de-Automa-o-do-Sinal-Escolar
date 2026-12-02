@@ -31,7 +31,7 @@ async function loadGroups() {
 
     try {
 
-        const response = await fetch(STATUS_URL, {
+        const response = await authenticatedFetch(STATUS_URL, {
             method: "GET",
             credentials: "include"
         });
@@ -246,9 +246,9 @@ activateButton.addEventListener("click", async () => {
 
         feedback.textContent = "Ativando grupo...";
 
-        const response = await fetch(UPDATE_ACTIVITY_URL, {
+        const response = await authenticatedFetch(UPDATE_ACTIVITY_URL, {
             method: "POST",
-            credentials: "include",
+            // credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },

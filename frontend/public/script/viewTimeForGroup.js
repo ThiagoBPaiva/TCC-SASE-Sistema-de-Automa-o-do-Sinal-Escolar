@@ -22,6 +22,50 @@ const STATUS_URL = `http://127.0.0.1:3000/auth/schedules/get/${groupId}`;
 const DELETE_GROUP_URL = "http://127.0.0.1:3000/auth/group/delete";
 const DELETE_TIME_URL = "http://127.0.0.1:3000/auth/time/delete";
 
+
+const GROUPS_URL = "http://127.0.0.1:3000/auth/allTime";
+
+async function loadGroupInfo() {
+
+    try {
+
+        const response = await authenticatedFetch(GROUPS_URL, {
+            method: "GET",
+            // credentials: "include"
+        });
+
+        if (!response.ok) {
+            throw new Error("Não foi possível carregar os dados do grupo.");
+        }
+
+        const data = await response.json();
+
+        const group = data.find(item =>
+            String(item.id) === String(groupId)
+        );
+
+        if (!group) {
+            throw new Error("Grupo não encontrado.");
+        }
+
+        groupNameElement.textContent = group.groupName;
+
+        activeGroupName.textContent =
+            group.activity === "on"
+                ? "Este grupo está ativo."
+                : "Este grupo está inativo.";
+
+    } catch (error) {
+
+        console.error("Erro ao carregar dados do grupo:", error);
+
+        groupNameElement.textContent = "Grupo não encontrado";
+        activeGroupName.textContent = "Não foi possível consultar o estado do grupo.";
+
+    }
+
+}
+
 let schedules = [];
 
 // ==========================================
@@ -36,9 +80,9 @@ async function loadSchedules() {
             throw new Error("ID do grupo não encontrado.");
         }
 
-        const response = await fetch(STATUS_URL, {
+        const response = await authenticatedFetch(STATUS_URL, {
             method: "GET",
-            credentials: "include"
+            // credentials: "include"
         });
 
         if (!response.ok) {
@@ -172,9 +216,9 @@ async function deleteSchedule(id) {
 
         console.log("Dados enviados:", bodyData);
 
-        const response = await fetch(DELETE_TIME_URL, {
+        const response = await authenticatedFetch(DELETE_TIME_URL, {
             method: "DELETE",
-            credentials: "include",
+            // credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -238,9 +282,9 @@ deleteGroupButton?.addEventListener("click", async () => {
 
         feedback.textContent = "Excluindo grupo...";
 
-        const response = await fetch(DELETE_GROUP_URL, {
+        const response = await authenticatedFetch(DELETE_GROUP_URL, {
             method: "DELETE",
-            credentials: "include",
+            // credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -277,4 +321,5 @@ deleteGroupButton?.addEventListener("click", async () => {
 
 document.addEventListener("DOMContentLoaded", () => {
     loadSchedules();
+    loadGroupInfo();
 });

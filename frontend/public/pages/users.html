@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dados do usuário | SASE</title>
+
+    <link rel="stylesheet" href="../style/home.css">
+    <link rel="stylesheet" href="../style/users.css">
+
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/users.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="/auth/home" class="brand">
+
+                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                    <path d="M10 21h4"></path>
+                </svg>
+
+                <div class="brand-copy">
+                    <strong>SASE</strong>
+                    <small>
+                        Sistema de Automação<br>
+                        do Sinal Escolar
+                    </small>
+                </div>
+
+            </a>
+
+
+            <!-- NAVEGAÇÃO -->
+            <nav class="navigation" aria-label="Navegação principal">
+
+                <a href="/auth/home" class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7"></path>
+                        <path d="M5 9v11h14V9"></path>
+                        <path d="M9 20v-7h6v7"></path>
+                    </svg>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a href="/auth/groupTime" class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+                        <path d="M8 3v4"></path>
+                        <path d="M16 3v4"></path>
+                        <path d="M4 10h16"></path>
+                    </svg>
+
+                    <span>Grupos de Horários</span>
+
+                </a>
+
+
+                <a href="/auth/createTime" class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 2"></path>
+                    </svg>
+
+                    <span>Horários</span>
+
+                </a>
+
+
+                <a href="/auth/activity" class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+
+                    <span>Ativação de grupos</span>
+
+                </a>
+
+
+                <a href="/auth/userUpdate" class="nav-link active" aria-current="page">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="10" cy="7" r="4"></circle>
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+
+                    <span>Dados do Usuários </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- RODAPÉ DA SIDEBAR -->
+            <footer class="sidebar-footer">
+
+                <div class="system-status">
+
+                    <span class="status-dot"></span>
+
+                    <span>Sistema Online</span>
+
+                </div>
+
+                <span class="version">v1.0.0</span>
+
+            </footer>
+
+        </aside>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="main-area">
+
+
+            <!-- TOPBAR -->
+            <header class="topbar users-topbar">
+
+                <button type="button" class="account-button" aria-label="Conta do administrador">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21a7 7 0 0 1 14 0"></path>
+                    </svg>
+
+                    <span>Administrador</span>
+
+                    <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <!-- CONTEÚDO -->
+            <section class="content users-content">
+
+
+                <!-- RETORNO -->
+                <a href="/auth/home" class="back-link">
+
+                    <span aria-hidden="true">←</span>
+
+                    Voltar
+
+                </a>
+
+
+                <!-- CABEÇALHO -->
+                <header class="users-page-heading">
+
+                    <h1>Dados do usuário</h1>
+
+                    <p>
+                        Atualize seu e-mail ou sua senha com segurança.
+                    </p>
+
+                </header>
+
+
+                <!-- CARTÃO -->
+                <section class="user-card">
+
+
+                    <!-- FORMULÁRIO -->
+                    <form id="user-update-form">
+
+
+                        <!-- E-MAIL -->
+                        <div class="form-field">
+
+                            <label for="new-email">
+                                Novo e-mail
+                            </label>
+
+                            <input type="email" id="new-email" name="email" placeholder="Digite seu novo e-mail"
+                                autocomplete="email">
+
+                            <small id="current-email">
+                                E-mail atual: carregando...
+                            </small>
+
+                        </div>
+
+
+                        <!-- NOVA SENHA -->
+                        <div class="form-field">
+
+                            <label for="new-password">
+                                Nova senha
+                            </label>
+
+                            <input type="password" id="new-password" name="newPassword"
+                                placeholder="Digite sua nova senha" autocomplete="new-password">
+
+                            <small>
+                                Deixe em branco se não quiser alterar a senha.
+                            </small>
+
+                        </div>
+
+
+                        <!-- CONFIRMAÇÃO -->
+                        <div class="form-field">
+
+                            <label for="confirm-password">
+                                Confirmar nova senha
+                            </label>
+
+                            <input type="password" id="confirm-password" name="confirmPassword"
+                                placeholder="Repita a nova senha" autocomplete="new-password">
+
+                        </div>
+
+
+                        <!-- SENHA ATUAL -->
+                        <div class="form-field current-password-field">
+
+                            <label for="current-password">
+                                Senha atual <span class="required">*</span>
+                            </label>
+
+                            <input type="password" id="current-password" name="currentPassword"
+                                placeholder="Digite sua senha atual" autocomplete="current-password" required>
+
+                            <small>
+                                Obrigatória para validar e salvar qualquer alteração.
+                            </small>
+
+                        </div>
+
+
+                        <!-- MENSAGEM -->
+                        <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+
+                        <!-- BOTÕES -->
+                        <footer class="form-actions">
+
+                            <a href="/auth/home" class="button button-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit" id="save-button" class="button button-primary">
+                                Salvar alterações
+                            </button>
+
+                        </footer>
+
+
+                    </form>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

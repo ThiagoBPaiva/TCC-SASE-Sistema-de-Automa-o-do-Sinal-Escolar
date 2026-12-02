@@ -133,9 +133,9 @@ async function consultarStatusArduino() {
     requisicaoEmAndamento = true;
 
     try {
-        const resposta = await fetch(STATUS_URL, {
+        const resposta = await authenticatedFetch(STATUS_URL, {
             method: "GET",
-            credentials: "include",
+            // credentials: "include",
             headers: {
                 Accept: "application/json"
             }

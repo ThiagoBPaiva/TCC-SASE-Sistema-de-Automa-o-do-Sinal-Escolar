@@ -46,10 +46,12 @@ export class Communication {
     //------------------------------------------------------------
 
     // Criar um novo usuário
-    public async DBInsertNewUser(user: User): Promise<ResultSetHeader> {
+    public async DBUpdateUser(user: User): Promise<ResultSetHeader> {
         try {
-            const codeDb: string = "INSERT INTO Usuarios (id, username, email, password_hash) VALUES (?, ?, ?, ?)"
-            const valeus: Array<string> = [ulid(), user.getName(), user.getEmail(), user.getPassword()];
+            const idGetUser: string = "SELECT id FROM Usuarios";
+            const [getId] = await partDataBase.execute<RowDataPacket[]>(idGetUser)
+            const codeDb: string = "UPDATE Usuarios SET email = ?, password_hash = ? WHERE id = ?"
+            const valeus: Array<string> = [user.getEmail(), user.getPassword(), getId[0].id];
 
             const [rows] = await partDataBase.execute<ResultSetHeader>(codeDb, valeus);
 
@@ -70,6 +72,20 @@ export class Communication {
             return rows;
         } catch (error) {
             throw new Error(`Erro encontrado ao buscar por um usuario no banco de dados: ${error}`);
+        }
+    }
+
+    // Buscar por usuário por meio de senha
+    public async GetUserAll(passwod: string): Promise<RowDataPacket[]> {
+        try {
+            const codeDb: string = "SELECT * FROM Usuarios WHERE password_hash = ?";
+
+            const [rows] = await partDataBase.execute<RowDataPacket[]>(codeDb, [passwod]);
+
+            return rows;
+        } catch (error) {
+            throw new Error(`Erro ao buscar usuário pela senha: ${error}`);
+
         }
     }
 

@@ -1,0 +1,341 @@
+/* =========================================================
+   SASE — DADOS DO USUÁRIO
+   ========================================================= */
+
+
+/* ---------- CONTEÚDO DA PÁGINA ---------- */
+
+.users-content {
+    padding-top: 14px;
+    padding-bottom: 28px;
+}
+
+
+/* ---------- TOPBAR ---------- */
+
+.users-topbar {
+    flex: 0 0 42px;
+    min-height: 42px;
+}
+
+
+/* ---------- VOLTAR ---------- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    width: fit-content;
+    margin-bottom: 22px;
+
+    color: #2878ff;
+    font-size: 13px;
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition: color 160ms ease;
+}
+
+.back-link:hover {
+    color: #155ac7;
+}
+
+.back-link span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+
+/* ---------- CABEÇALHO DA PÁGINA ---------- */
+
+.users-page-heading {
+    margin-bottom: 16px;
+}
+
+.users-page-heading h1 {
+    margin-bottom: 4px;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.users-page-heading p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ---------- CARTÃO ---------- */
+
+.user-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 20px 16px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: var(--surface);
+}
+
+
+/* ---------- FORMULÁRIO ---------- */
+
+#user-update-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 17px;
+
+    width: 100%;
+}
+
+
+/* ---------- CAMPOS ---------- */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    width: 100%;
+}
+
+.form-field label {
+    color: #405a7d;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.form-field input {
+    display: block;
+
+    width: 100%;
+    height: 40px;
+
+    padding: 0 10px;
+
+    border: 1px solid #cbd8ea;
+    border-radius: 4px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #334155;
+
+    font-family: var(--font-family);
+    font-size: 12px;
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.form-field input::placeholder {
+    color: #7186a6;
+    opacity: 1;
+}
+
+.form-field input:hover {
+    border-color: #a9bdd8;
+}
+
+.form-field input:focus {
+    border-color: #2878ff;
+
+    box-shadow: 0 0 0 2px rgba(40, 120, 255, 0.10);
+}
+
+.form-field small {
+    color: #647a99;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* ---------- SENHA ATUAL ---------- */
+
+.current-password-field {
+    margin-top: 2px;
+}
+
+.required {
+    color: #dc4545;
+}
+
+
+/* ---------- FEEDBACK ---------- */
+
+.form-feedback {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: 1px solid;
+    border-radius: 4px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-feedback.success {
+    border-color: #bbf7d0;
+
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.form-feedback.error {
+    border-color: #fecaca;
+
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+
+/* ---------- BOTÕES ---------- */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    width: 100%;
+
+    margin-top: 4px;
+}
+
+
+/* PADRÃO DOS BOTÕES */
+
+.form-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 80px;
+    min-height: 38px;
+
+    padding: 0 15px;
+
+    border-radius: 4px;
+
+    font-family: var(--font-family);
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        opacity 160ms ease;
+}
+
+
+/* CANCELAR */
+
+.form-actions .button-secondary {
+    border: 1px solid #cbd8ea;
+
+    background: #ffffff;
+    color: #415878;
+}
+
+.form-actions .button-secondary:hover {
+    border-color: #a9bdd8;
+    background: #f8fafc;
+}
+
+
+/* SALVAR */
+
+.form-actions .button-primary {
+    border: 1px solid #2878ff;
+
+    background: #2878ff;
+    color: #ffffff;
+}
+
+.form-actions .button-primary:hover {
+    border-color: #1764e8;
+    background: #1764e8;
+}
+
+
+/* BOTÃO DESABILITADO */
+
+.form-actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+@media (max-width: 768px) {
+
+    .users-content {
+        padding-top: 12px;
+    }
+
+    .users-page-heading h1 {
+        font-size: 18px;
+    }
+
+    .user-card {
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .user-card {
+        padding: 17px 13px;
+    }
+
+    #user-update-form {
+        gap: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .form-actions .button {
+        width: 100%;
+    }
+
+}
+
+
+/* ---------- ACESSIBILIDADE ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .back-link,
+    .form-field input,
+    .form-actions .button {
+        transition: none;
+    }
+
+}

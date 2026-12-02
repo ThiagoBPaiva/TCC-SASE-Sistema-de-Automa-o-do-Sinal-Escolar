@@ -26,7 +26,7 @@ function hideFeedback() {
 }
 
 async function createGroup(name) {
-     return await fetch(STATUS_URL, {
+     return await authenticatedFetch(STATUS_URL, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

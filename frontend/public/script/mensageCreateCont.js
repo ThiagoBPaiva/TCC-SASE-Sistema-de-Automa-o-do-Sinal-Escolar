@@ -22,7 +22,7 @@ async function cadastrarUsuario(event) {
     const password = document.querySelector("#senha").value;
 
     try {
-        const response = await fetch("/auth/signUp", {
+        const response = await authenticatedFetch("/auth/signUp", {
             method: "POST",
 
             headers: {

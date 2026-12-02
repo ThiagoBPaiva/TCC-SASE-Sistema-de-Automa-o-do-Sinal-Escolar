@@ -17,6 +17,9 @@ router.get("/login", controller.getLogin.bind(controller)); // exibir tela de lo
 // Já esses aqui, são subordinados aos get's, onde para cada interassão cliente -> servidor, esses aqui serão os responsáveis
 router.post("/auth/login", controller.postLogin.bind(controller)); // Logou na conta
 
+// Seção expirada
+router.get("/session-expired", controller.sessionExpired.bind(controller))
+
 
 // -------------- ROTAS DOS AUTENTICADOS --------------
 
@@ -27,10 +30,15 @@ router.get("/auth/createTime", AsyncMiddlwares, auth.getCreateTime.bind(auth))
 router.get("/auth/groupTime", AsyncMiddlwares, auth.getGroupTime.bind(auth))
 router.get("/auth/schedules", AsyncMiddlwares, auth.getTimeFromGroup.bind(auth));
 router.get("/auth/activity", AsyncMiddlwares, auth.getUpdateActivity.bind(auth));
+router.get("/auth/userUpdate", AsyncMiddlwares, auth.getUserUpdate.bind(auth));
 
+//---------------------------
 // Criação de novos usuarios
-router.get("/signUp", AsyncMiddlwares, auth.getSignUp.bind(auth)); // exibir tela de cadastro
-router.post("/auth/signUp", AsyncMiddlwares, auth.postSignUp.bind(auth)); // Criou a conta
+// router.get("/signUp", AsyncMiddlwares, auth.getSignUp.bind(auth)); // exibir tela de cadastro -> Removida
+// router.post("/auth/signUp", AsyncMiddlwares, auth.postSignUp.bind(auth)); // Criou a conta -> Removida
+//---------------------------
+// Atualização de dados do usuário
+router.post('/auth/updateDateUser', AsyncMiddlwares, auth.postUpdateUser.bind(auth));
 
 // Verificando a comunicação com o arduino
 router.get("/auth/arduino/status", AsyncMiddlwares, auth.getArduinoCommunication.bind(auth));
